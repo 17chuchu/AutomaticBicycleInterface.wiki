@@ -62,6 +62,5 @@ If no error occurs, execute this command to execute commands that are created fr
 ```
 python manage.py migrate
 ```
-See this [link](https://docs.djangoproject.com/en/2.0/topics/migrations/) for additional information about Django migrations.
-
+See this [document](https://docs.djangoproject.com/en/2.0/topics/migrations/) for additional information about Django migrations.
 
