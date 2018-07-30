@@ -81,3 +81,5 @@ def bindToBike(status,bikeid,userid):
             BicycleManager.usertimeout.pop(bikeid)
         return True
 ```
+### Send Direction
+This function will send user input (direction) to the bike that is binded to him/her.
