@@ -18,7 +18,7 @@ pip3 install
 ```
 
 ### Install all necessary dependency.
-There is a text file called requirement.txt in the server folder. Move to the location using Terminator.
+There is a text file called requirement.txt in the server folder. Move to the location using Terminator then execute this command.
 ```
 pip install -r requirements.txt
 ```
