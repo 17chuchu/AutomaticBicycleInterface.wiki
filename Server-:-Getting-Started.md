@@ -1,13 +1,25 @@
 These Server instructions will explain basic Django features and how to install libraries required by this server-side application.
 
-## Installation 
+## Installing  
 I advise you to use PyCharm Professional edition because it can easily install most of the dependencies for this application. Alternatively you can also use pip to install all the dependency. I will explain all the method that is used to install dependencies.
 
-### Installing pip
+### Install pip
 pip is an easy way to install python's dependencies on your machine. The following command will install pip on Ubuntu.
 ```
 sudo easy_install pip 
 ```
+Then you can this command to install any python dependencies.
+```
+pip install
+```
+Or use this other command if errors happen or you happen to have python3 and python2 installed in the same machine.
+```
+pip3 install
+```
 
-
+### Install all necessary dependency.
+There is a text file called requirement.txt in the server folder. Move to the location using Terminator.
+```
+pip install -r requirements.txt
+```
 
