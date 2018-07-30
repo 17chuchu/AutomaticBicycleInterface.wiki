@@ -10,17 +10,17 @@ sudo easy_install pip
 ```
 Then you can this command to install any python dependencies.
 ```
-pip install
+sudo pip install
 ```
 Or use this other command if errors happen or you have python3 and python2 installed in the same machine.
 ```
-pip3 install
+sudo pip3 install
 ```
 
 ### Install all necessary dependencies.
 There is a text file called requirement.txt in the server folder. Move to the location using Terminator then execute this command.
 ```
-pip install -r requirements.txt
+sudo pip install -r requirements.txt
 ```
 Then you need to install a dependency called **simple-websocket-server** by executing this command.
 ```
