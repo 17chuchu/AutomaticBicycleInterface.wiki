@@ -48,4 +48,19 @@ Or run this command if you have python3 and python2 installed in the same machin
 python3 manage.py runserver 0.0.0.0:8000
 ```
 
+## Others
+This is an additional documentation about Django in case you want to develop this application further.
+
+### Migrate Django database
+There is a python file in this project that is dedicated for managing all models (database scheme) for this Django project. I also provide a model in the file as an example.
+
+To update (migrate) Django's database, follow these instructions. Locate this file called manage.py, then execute this command. It will create all the commands necessary for updating or creating tables.
+```
+python manage.py makemigrations
+```
+If no error occurs, execute this command to execute commands that are created from makemigrations.
+```
+python manage.py migrate
+```
+
 
