@@ -29,11 +29,21 @@ sudo pip install git+https://github.com/dpallot/simple-websocket-server.git
 Visit this link for more detail on [simple-websocket-server](https://github.com/dpallot/simple-websocket-server)
 
 ## Check and run Django 
+### Check Django
 In order to check if Django is installed in your machine, run the following command.
 ```
 django-admin --version
 ```
-If you haven't instal Django yet, run this command to install Django on an Ubuntu machine.
+If you haven't instal Django yet, run this command to install Django on your Ubuntu machine.
 ```
-sudo pip3 install django
+sudo pip install django
+```
+### Run Django
+To run this Django server, locate a file called manage.py in the server folder using Terminal. Then run this command.
+```
+python manage.py runserver 0.0.0.0:8000
+```
+Or run this command if you have python3 and python2 installed in the same machine. This application was developed using python3.
+```
+python3 manage.py runserver 0.0.0.0:8000
 ```
