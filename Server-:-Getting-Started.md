@@ -1,7 +1,7 @@
 These Server instructions will explain basic Django features and how to install libraries required by this server-side application.
 
 ## Installing  
-I advise you to use PyCharm Professional edition because it can easily install most of the dependencies for this application. Alternatively you can also use pip to install all the dependency. I will explain all the method that is used to install dependencies.
+I advise you to use PyCharm Professional edition because it can easily install most of the dependencies for this application. Alternatively, you can also use pip to install all the dependency. I will explain all the method that is used to install dependencies.
 
 ### Install pip
 pip is an easy way to install python's dependencies on your machine. The following command will install pip on Ubuntu.
@@ -12,7 +12,7 @@ Then you can this command to install any python dependencies.
 ```
 pip install
 ```
-Or use this other command if errors happen or you happen to have python3 and python2 installed in the same machine.
+Or use this other command if errors happen or you have python3 and python2 installed in the same machine.
 ```
 pip3 install
 ```
@@ -22,4 +22,8 @@ There is a text file called requirement.txt in the server folder. Move to the lo
 ```
 pip install -r requirements.txt
 ```
-
+Then you need to install a dependency called **simple-websocket-server** by executing this command.
+```
+sudo pip install git+https://github.com/dpallot/simple-websocket-server.git
+```
+Visit this link for more detail on [simple-websocket-server](https://github.com/dpallot/simple-websocket-server)
