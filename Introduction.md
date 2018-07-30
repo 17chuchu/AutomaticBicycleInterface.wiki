@@ -1,8 +1,12 @@
 # Welcome to the AutomaticBicycleInterface wiki!
 
 AutomaticBicyckeInterface contains
-1) A Django server-side application.
-2) 
+* A Django server-side application.
+* 3 difference React web application.
+   - One for clients to control a bike and receive a video stream from that bike.
+   - One for a bike to send a video stream and to receive inputs from a user.
+   - One that will act as a media server to relay video stream from a bike to multiple users.
+ 
 
 Components that are used to create this project.
 * [Django](https://www.djangoproject.com)
