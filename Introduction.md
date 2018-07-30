@@ -1,5 +1,9 @@
 # Welcome to the AutomaticBicycleInterface wiki!
 
+Languages used
+* Python3
+* JavaScript (JSX)
+
 AutomaticBicyckeInterface contains
 * A Django server-side application that acts as a mailman. Every request from bikes and clients are sent through this application.
 * 3 difference React web application. 
