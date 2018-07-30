@@ -12,9 +12,9 @@ This function will register 2 rooms, one for a bike and one for a client.
 @staticmethod   #line 89
 def registerNewRoom(bikeid):
     try:
-        if(MeansManager.currentmeans != None):  #If MeansManager is started.
-            bikeroomid = str(uuid.uuid4()).replace('-','')  #Generate room id for a bike
-            clientroomid = str(uuid.uuid4()).replace('-','')  #Generate room id for a client
+        if(MeansManager.currentmeans != None):  #If the Means React app is connected.
+            bikeroomid = str(uuid.uuid4()).replace('-','')  #Generate room id for a bike.
+            clientroomid = str(uuid.uuid4()).replace('-','')  #Generate room id for a client.
            
             data = dict()  #Generate a package to be sent to a React app that will manage the video stream.
             data['bikeroomid'] = bikeroomid
