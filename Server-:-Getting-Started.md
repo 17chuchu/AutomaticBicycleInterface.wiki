@@ -39,7 +39,7 @@ If you haven't instal Django yet, run this command to install Django on your Ubu
 sudo pip install django
 ```
 ### Run Django
-To run this Django server, locate a file called manage.py in the server folder using Terminal. Then run this command.
+To run this Django server on port 8000, locate a file called manage.py in the server folder using Terminal. Then run this command.
 ```
 python manage.py runserver 0.0.0.0:8000
 ```
@@ -47,3 +47,5 @@ Or run this command if you have python3 and python2 installed in the same machin
 ```
 python3 manage.py runserver 0.0.0.0:8000
 ```
+
+
