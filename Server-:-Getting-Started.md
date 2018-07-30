@@ -27,3 +27,4 @@ Then you need to install a dependency called **simple-websocket-server** by exec
 sudo pip install git+https://github.com/dpallot/simple-websocket-server.git
 ```
 Visit this link for more detail on [simple-websocket-server](https://github.com/dpallot/simple-websocket-server)
+
