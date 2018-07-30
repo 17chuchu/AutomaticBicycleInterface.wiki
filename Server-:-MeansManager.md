@@ -8,7 +8,7 @@ meansport = 7100.  #line 27
 ```
 
 ### Register New Room
-This function will register 2 rooms, one for a bike and one for a client.
+This function will register 2 rooms, one for a bike and one for a client. Then it will also send a JSON string package to Means application.
 ```python3
 @staticmethod   #line 89
 def registerNewRoom(bikeid):
@@ -32,11 +32,12 @@ def registerNewRoom(bikeid):
 ## MeansComment.py
 MeansComment is a class that provides a template to create packages of information to be sent to the Means React web application. MeansComment.py is located in `server/ServerApplication/component/Comment/MeansComment.py`
 
-```
-@staticmethod 
+```python3
+@staticmethod  #Line 7
 def generateComment(topic, comment):
     data = dict()
-    data['topic'] = topic
-    data['comment'] = comment
+    data['topic'] = topic. #Topic (String) that will define what function will take care of this pacakage such as 'registerNewRoom'
+    data['comment'] = comment  #Data (String or Dictionary) that is needed to be sent such as room ids. 
     return data
 ```
+
