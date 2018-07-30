@@ -28,3 +28,8 @@ sudo pip install git+https://github.com/dpallot/simple-websocket-server.git
 ```
 Visit this link for more detail on [simple-websocket-server](https://github.com/dpallot/simple-websocket-server)
 
+## Check and run Django 
+In order to check if Django is installed in your machine, run the following command.
+```
+django-admin --version
+```
