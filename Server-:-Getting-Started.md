@@ -33,3 +33,7 @@ In order to check if Django is installed in your machine, run the following comm
 ```
 django-admin --version
 ```
+If you haven't instal Django yet, run this command to install Django on an Ubuntu machine.
+```
+sudo pip3 install django
+```
