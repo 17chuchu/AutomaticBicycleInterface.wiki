@@ -47,7 +47,7 @@ def registerNewRoom(bikeid):
 MeansComment is a class that provides a template to create packages of information to be sent to the Means React web application. MeansComment.py is located in `server/ServerApplication/component/Comment/MeansComment.py`
 
 ```python3
-@staticmethod  #Line 7
+@staticmethod  #line 7
 def generateComment(topic, comment):
     data = dict()
     data['topic'] = topic. #Topic (String) that will define what function will take care of this pacakage such as 'registerNewRoom'
