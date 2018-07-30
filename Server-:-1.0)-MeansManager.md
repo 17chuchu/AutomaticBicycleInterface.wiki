@@ -1,3 +1,11 @@
+## Table of Contents
+- [MeansManager.py](#meansmanagerpy)
+  * [Initializing](#initializing)
+  * [Port](#port)
+  * [Register New Room](#register-new-room)
+- [MeansComment.py](#meanscommentpy)
+
+
 ## MeansManager.py
 MeansManager is a child class of WebSocket. It is used to connect to Means application that is used to direct the video stream from a bike to multiple clients. MeansManager is located in `server/ServerApplication/component/MeansManager.py`
 
