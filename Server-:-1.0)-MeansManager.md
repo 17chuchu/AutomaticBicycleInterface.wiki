@@ -2,7 +2,7 @@
 MeansManager is a child class of WebSocket. It is used to connect to Means application that is used to direct the video stream from a bike to multiple clients. MeansManager is located in `server/ServerApplication/component/MeansManager.py`
 
 ### Initializing
-Run a Thread that will keep this class running. This code is located at `server/ServerApplication/urls.py`
+Run a Thread that will keep this class running. This code is located at `server/ServerApplication/urls.py`.
 ```python3
 MeansManager.initManager()  #line 20
 ```
