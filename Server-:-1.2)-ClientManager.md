@@ -1,0 +1,2 @@
+## ClientManager.py
+ClientManager is a child class of WebSocket. It is used to connect to client's react web-application that serves as an interface for a video stream and a controller for a bike. ClientManager.py is located in `server/ServerApplication/component/MeansManager.py`
