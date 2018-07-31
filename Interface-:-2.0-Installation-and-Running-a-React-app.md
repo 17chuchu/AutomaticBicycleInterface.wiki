@@ -45,4 +45,4 @@ npm start
 ## Others
 There is a tool for a situation that you want to change node version.
 ### [NVM](https://github.com/creationix/nvm/blob/master/README.md)
-NVM is a tool that you can use to manage the version of Node. 
+NVM is a tool that you can use to manage the version of Node, such as installing an old version or update to a newer version. 
