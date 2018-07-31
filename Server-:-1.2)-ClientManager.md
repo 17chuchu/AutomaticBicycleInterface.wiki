@@ -47,14 +47,15 @@ def refreshToken(token):
 
 ### Login
 This function will validate the username and password sent by a user.
-```python3
+```python3  #line 112
 @staticmethod
 def login(request):
     data = json.loads(request)
 
-    if ("username" in data):
+    # User can log in with either email or username
+    if ("username" in data):  # Find a client with this username.
         userlist = Client.objects.filter(username=data["username"], password=data["password"])
-    elif ("email" in data):
+    elif ("email" in data):   # Find a client with this email.
         userlist = Client.objects.filter(email=data["email"], password=data["password"])
     else:
         return ClientComment.generateLoginComment("Login Unsuccessful.")
@@ -69,13 +70,13 @@ def login(request):
 
         authToken = ClientManager.__loginUser[loginUser.id]
     else:
-        authToken = str(uuid.uuid4()).replace("-", "")
-        ClientManager.__loginUser[authToken] = loginUser.id
+        authToken = str(uuid.uuid4()).replace("-", "")  # Generate new token.
+        ClientManager.__loginUser[authToken] = loginUser.id  # Load the token into the dictionary.
 
     token = ClientComment.generateLoginComment(authToken)
-    ClientManager.refreshToken(authToken)
-    userlist[0].password = ""
-    token['info'] = ClientManager.clienttoString(userlist[0])
+    ClientManager.refreshToken(authToken)  # Refresh the loaded token.
+    userlist[0].password = ""  # Empty the user's password before sending. (Security measure)
+    token['info'] = ClientManager.clienttoString(userlist[0])  # Turn user's data into a dictionary of string.
 
-    return token
+    return token # Return the data.
 ```
