@@ -4,19 +4,19 @@ ClientManager is a child class of WebSocket. It is used to connect to client's r
 ### Initializing
 Run a Thread that will keep this class running. This code is located at `server/ServerApplication/urls.py`.
 ```python3
-ClientManager.py.initManager()  #line 18
+ClientManager.py.initManager()  # line 18
 ```
 
 ### Port
 ClientManager is a web socket server so it needs a port. You can customize its port number here.
 ```python3
-meansport = 7001.  #line 20
+meansport = 7001.  # line 20
 ```
 
 ### Client To String
 This function will transform the Client model in models.py into a dictionary of string.
 ```python3
-@staticmethod  #line 92
+@staticmethod  # line 92
     def clienttoString(client):
         info = dict()
         info["id"] = client.id
@@ -30,7 +30,7 @@ This function will transform the Client model in models.py into a dictionary of 
 ### Validate Token
 This function will check if the token is valid or not. If this token has been created for 5 minute, it will be invalid. 
 ```python3
-@staticmethod  #line 102
+@staticmethod  # line 102
 def validateToken(token):
     diff = datetime.datetime.now() - ClientManager.__tokenTimer[token]
     form = diff.total_seconds()
@@ -40,7 +40,7 @@ def validateToken(token):
 ### Refresh Token
 This function will refresh a token. It will always be called when a user does some action. For example, request for a video stream or ask for control of a bike.
 ```python3
-@staticmethod. #line 108
+@staticmethod. # line 108
 def refreshToken(token):
     ClientManager.__tokenTimer[token] = datetime.datetime.now()
 ```
@@ -48,7 +48,7 @@ def refreshToken(token):
 ### Login
 This function will validate the username and password sent by a user. Then give the user a new token to access other services.
 ```python3 
-@staticmethod #line 112
+@staticmethod # line 112
 def login(request):
     data = json.loads(request)
 
