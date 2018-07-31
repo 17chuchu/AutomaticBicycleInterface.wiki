@@ -145,3 +145,24 @@ def givedirection(request,token):
     if (token in ClientManager.__loginUser):  # If the given token is valid, send the input to BicycleManager.
         BicycleManager.sendDirection(data["direction"],data["bikeid"],ClientManager.__loginUser[token])
 ```
+
+
+## ClientComment.py
+ClientComment is a class that provides a template to create packages of information to be sent to and receive from clents. ClientComment.py is located in `server/ServerApplication/component/Comment/ClientComment.py`
+
+```python3
+class ClientComment:
+    Login = 1         # These integers are used to identify what survice that the package is sent for.
+    CheckBike = 2
+    AskForVideo = 3
+    GiveDirection = 4
+    AskForControl = 5
+    Visitorlogin = 6
+
+    @staticmethod
+    def generateLoginComment(comment):
+        data = dict()
+        data['code'] = ClientComment.Login
+        data['pack'] = comment
+        return data
+```
