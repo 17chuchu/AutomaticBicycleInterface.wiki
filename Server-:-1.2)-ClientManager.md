@@ -125,7 +125,7 @@ def askforvideo(request):
 ```
 
 ### Bind To Bike
-Bind the user to bike. This function will validate the token before sending it to [BikeManager.py](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-1.1)-BicycleManager#bind-to-bike).
+Bind the user to bike. This function will validate the token before sending it to [BikeManager.py]('https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-1.1)-BicycleManager#bind-to-bike').
 ```python3
 @staticmethod  # line = 190
 def bindtobike(request,token):
