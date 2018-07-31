@@ -1,5 +1,13 @@
 This instruction will explain how to install node, npm, and other necessary dependencies for this React-Web app on your Ubuntu machine.
 
+## Table of Contents
+- [Installing](#installing)
+  * [Install node](#install-node)
+  * [Install all necessary dependencies](#install-all-necessary-dependencies)
+- [Run The App](#run-the-app)
+- [Others](#others)
+  * [NVM](#nvm)
+
 The interface part of the project is located in a folder called 'interface'.
 
 ## Installing
@@ -26,7 +34,7 @@ nodejs -v
 ```
 If the version you get is not the latest version. Then your Advanced Package Tool is not updated yet. Update it using `sudo apt-get update` and try again.
 
-### Install all necessary dependencies.
+### Install all necessary dependencies
 Locate a file called `package.json`, you can open it with your web browser to see the name of every dependency.
 And within the directory execute this function.
 ```
