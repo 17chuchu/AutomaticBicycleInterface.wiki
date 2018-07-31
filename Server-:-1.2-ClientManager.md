@@ -162,7 +162,7 @@ class ClientComment:
     @staticmethod
     def generateLoginComment(comment):
         data = dict()
-        data['code'] = ClientComment.Login
-        data['pack'] = comment
+        data['code'] = ClientComment.Login  # For above integers.
+        data['pack'] = comment  # For the information that need to be sent with this package.
         return data
 ```
