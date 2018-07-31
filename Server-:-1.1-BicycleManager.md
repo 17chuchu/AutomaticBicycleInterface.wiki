@@ -123,16 +123,22 @@ def sendDirection(direction,bikeid,userid):
     return True
 ```
 
-## BikeComment.py
-BikeComment is a class that provides a template to create packages of information to be sent to the bike. BikeComment.py is located in `server/ServerApplication/component/Comment/BikeComment.py`
+## ClientComment.py
+ClientComment is a class that provides a template to create packages of information to be sent to and receive from clents. ClientComment.py is located in `server/ServerApplication/component/Comment/ClientComment.py`
 
 ```python3
-class BikeComment:
+class ClientComment:
+    Login = 1         # These integers are used to identify what survice that the package is sent for.
+    CheckBike = 2
+    AskForVideo = 3
+    GiveDirection = 4
+    AskForControl = 5
+    Visitorlogin = 6
+
     @staticmethod
-    def generateComment(command, topic, comment):
+    def generateLoginComment(comment):
         data = dict()
-        data['command'] = command
-        data['topic'] = topic
-        data['comment'] = comment
+        data['code'] = ClientComment.Login
+        data['pack'] = comment
         return data
 ```
