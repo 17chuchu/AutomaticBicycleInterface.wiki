@@ -1,3 +1,14 @@
+## Table of Contents
+- [BicycleManager.py](#bicyclemanagerpy)
+  * [Initializing](#initializing)
+  * [Port](#port)
+  * [Handle Connected](#handle-connected)
+  * [Handle Message](#handle-message)
+  * [Bind To Bike](#bind-to-bike)
+  * [Send Direction](#send-direction)
+- [BikeComment.py](#bikecommentpy)
+
+
 ## BicycleManager.py
 BicycleManager is a child class of WebSocket. It is used to connect to Bicycle applications that will upload a video stream from a bike to a room id. Its location is server/ServerApplication/component/BicycleManager.py
 
@@ -104,11 +115,24 @@ This JSON string will be sent to the bike.
 Here is the code's explanation.
 ```python
 @staticmethod
-    def sendDirection(direction,bikeid,userid):
-        if(BicycleManager.usertobike[userid] != bikeid):
-            return False
-        print("The direction is",json.dumps(BikeComment.generateComment("","givedirection",direction)))
-        BicycleManager.bicyclesocketref[bikeid].sendMessage(json.dumps(BikeComment.generateComment("","givedirection",direction)))
-        return True
+def sendDirection(direction,bikeid,userid):
+    if(BicycleManager.usertobike[userid] != bikeid):
+        return False
+    print("The direction is",json.dumps(BikeComment.generateComment("","givedirection",direction)))
+    BicycleManager.bicyclesocketref[bikeid].sendMessage(json.dumps(BikeComment.generateComment("","givedirection",direction)))
+    return True
 ```
 
+## BikeComment.py
+BikeComment is a class that provides a template to create packages of information to be sent to the bike. BikeComment.py is located in `server/ServerApplication/component/Comment/BikeComment.py`
+
+```python3
+class BikeComment:
+    @staticmethod
+    def generateComment(command, topic, comment):
+        data = dict()
+        data['command'] = command
+        data['topic'] = topic
+        data['comment'] = comment
+        return data
+```
