@@ -133,7 +133,7 @@ class BikeComment:
     def generateComment(command, topic, comment):
         data = dict()
         data['command'] = command
-        data['topic'] = topic
-        data['comment'] = comment
+        data['topic'] = topic      # Topic that this package will go to.
+        data['comment'] = comment  # Comment is the information that is needed to be sent along with this package.
         return data
 ```
