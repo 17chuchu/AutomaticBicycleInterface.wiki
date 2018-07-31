@@ -56,6 +56,13 @@ def handleMessage(self):  #Line 51
 
 ### Bind To Bike
 This function will bind a user to a bike so the user can send commands like send control input to the bike.
+
+This JSON string will be received from users.
+```js
+{'code': 5, 'pack': '{"bikeid":"BK-1234","status":"true"}', 'token': 'ebe7340f128a48a0993d6ae0a89a092b'}
+```
+
+Here is the code's explanation.
 ```python
 @staticmethod
 def bindToBike(status,bikeid,userid):
@@ -82,4 +89,25 @@ def bindToBike(status,bikeid,userid):
         return True
 ```
 ### Send Direction
-This function will send user input (direction) to the bike that is binded to him/her.
+This function will send user input (direction) to the bike that is binded to him/her. Inputs will be in a form of an array of string. For example ,python["down","up","right","left"].
+
+This JSON string will be received from users.
+```js
+{'code': 4, 'pack': '{"bikeid":"BK-1234","direction":["down"]}', 'token': 'ebe7340f128a48a0993d6ae0a89a092b'}
+```
+
+This JSON string will be sent to the bike.
+```js
+{"command":"","topic":"givedirection","comment":["up","left"]}
+```
+
+Here is the code's explanation.
+```python
+@staticmethod
+    def sendDirection(direction,bikeid,userid):
+        if(BicycleManager.usertobike[userid] != bikeid):
+            return False
+        print("The direction is",json.dumps(BikeComment.generateComment("","givedirection",direction)))
+        BicycleManager.bicyclesocketref[bikeid].sendMessage(json.dumps(BikeComment.generateComment("","givedirection",direction)))
+        return True
+```
