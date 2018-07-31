@@ -137,7 +137,7 @@ def bindtobike(request,token):
 ```
 
 ### Give Direction
-Send user inputs to the selected bike.
+Send user inputs to the selected bike, which has to be sent to [BikeManager.py](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-1.1-BicycleManager#send-direction)
 ```python3
 @staticmethod  # line = 183
 def givedirection(request,token):
