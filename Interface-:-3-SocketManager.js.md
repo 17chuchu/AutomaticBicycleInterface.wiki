@@ -32,10 +32,12 @@ You can observe a function called initialize, which will initialize the socket c
 
 ### Other Code
 You can also observe a function like this that will do the services such as login, check bike, and others.
+
+This is one example.
 ```js
 static login(email,password)
 {
-    const info = {email : email, password : password}
+    const info = {email : email, password : password} // You can also change it to login with a Username and a Password. Ex: {username : email, password : password}
     const data = JSON.stringify(info)
     const pack = SocketManager.packMassage(SocketManager.activitycode.login,data)  // Bundle the activity code with data and send them.
 
