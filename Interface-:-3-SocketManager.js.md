@@ -13,6 +13,7 @@ static handleaskforcontrol = undefined
 
 #### Acticity Code
 These are codes that are used to identify packages and send them to the [Handle Action]() that will handle them.
+
 These codes should be the same as the one in [ClientComment.py](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-3-ClientManager#clientcommentpy).
 ```js
 static activitycode = {
