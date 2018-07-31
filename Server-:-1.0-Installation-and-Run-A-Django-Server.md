@@ -52,7 +52,7 @@ If you haven't instal Django yet, run this command to install Django on your Ubu
 sudo pip install django
 ```
 ### Run Django
-To run this Django server on port 8000, locate a file called manage.py in the server folder using Terminal. Then run this command.
+To run this Django server on port 8000, locate a file called `manage.py` in the server folder using Terminal. Then run this command.
 ```
 python manage.py runserver 0.0.0.0:8000
 ```
@@ -67,7 +67,7 @@ This is an additional documentation about Django in case you want to develop thi
 ### Migrate Django database
 There is a python file in this project that is dedicated for managing all models (database scheme) for this Django project. I also provide a model in the file as an example.
 
-To update (migrate) Django's database, follow these instructions. Locate this file called manage.py, then execute this command. It will create all the commands necessary for updating or creating tables.
+To update (migrate) Django's database, follow these instructions. Locate this file called `manage.py`, then execute this command. It will create all the commands necessary for updating or creating tables.
 ```
 python manage.py makemigrations
 ```
