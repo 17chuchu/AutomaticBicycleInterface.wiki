@@ -111,3 +111,4 @@ Here is the code's explanation.
         BicycleManager.bicyclesocketref[bikeid].sendMessage(json.dumps(BikeComment.generateComment("","givedirection",direction)))
         return True
 ```
+
