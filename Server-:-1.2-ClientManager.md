@@ -47,8 +47,8 @@ def refreshToken(token):
 
 ### Login
 This function will validate the username and password sent by a user. Then give the user a new token to access other services.
-```python3  #line 112
-@staticmethod
+```python3 
+@staticmethod #line 112
 def login(request):
     data = json.loads(request)
 
