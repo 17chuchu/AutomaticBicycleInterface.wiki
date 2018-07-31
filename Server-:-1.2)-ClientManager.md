@@ -46,7 +46,7 @@ def refreshToken(token):
 ```
 
 ### Login
-This function will validate the username and password sent by a user.
+This function will validate the username and password sent by a user. Then give the user a new token to access other services.
 ```python3  #line 112
 @staticmethod
 def login(request):
@@ -66,8 +66,7 @@ def login(request):
     else:
         return ClientComment.generateLoginComment("Login Unsuccessful.")
 
-    if (loginUser.id in ClientManager.__loginUser):
-
+    if (loginUser.id in ClientManager.__loginUser):  # If the user already login, assign new token to the user. (In case one user login at the same time, only the newest user will be valid)
         authToken = ClientManager.__loginUser[loginUser.id]
     else:
         authToken = str(uuid.uuid4()).replace("-", "")  # Generate new token.
@@ -79,4 +78,48 @@ def login(request):
     token['info'] = ClientManager.clienttoString(userlist[0])  # Turn user's data into a dictionary of string.
 
     return token # Return the data.
+```
+
+### Visitor Login
+In case a user don't want to login. That user will be automaically logged in as a visitor.
+```python3
+@staticmethod  # line 143
+def loginVisitor(request):
+    data = json.loads(request)
+    if("visitorid" in data):
+        authToken = str(uuid.uuid4()).replace("-", "")  # Generate a new token without having to verify anything.
+        ClientManager.__loginUser[authToken] = "id"+str(uuid.uuid4())  # Save that token with new randomize id. (The id is not important because every survice only need )
+        ClientManager.refreshToken(authToken)
+        token = ClientComment.generateLoginComment(authToken)
+        return token
+    return None
+```
+
+### Check Bike
+Check if the bike you are looking for is connected to the server or not.
+```python3
+@staticmethod  # line 155
+def checkbike(request):
+    data = json.loads(request)
+    pack = dict()
+    pack["isBikeOnline"] = "Offline"
+    pack["bikeid"] = data["bikeid"]
+
+    if("bikeid" in data):  # If the bike is connected give it "Online" status.
+        if(data["bikeid"] in BicycleManager.bicycleid):
+            pack["isBikeOnline"] = "Online"
+
+    comment = ClientComment.generateCheckBikeComment(pack)
+    return comment
+```
+
+### Ask For Video
+This function will send the room id (unique id) of a room, a client needs to join, in order to receive the video stream.
+```python3
+@staticmethod. # line 169
+def askforvideo(request):
+    data = json.loads(request)
+
+    data['token'] = ClientManager.clientroom[data['bikeid']]  # Give the client room id based on an id of the targeted bike.
+    return ClientComment.generateAskForVideo(data)
 ```
