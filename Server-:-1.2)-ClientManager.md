@@ -114,7 +114,7 @@ def checkbike(request):
 ```
 
 ### Ask For Video
-This function will send the room id (unique id) of a room, a client needs to join, in order to receive the video stream.
+This function will send the room id (unique id) of a room that a client needs to join in order to receive the video stream.
 ```python3
 @staticmethod. # line 169
 def askforvideo(request):
@@ -122,4 +122,26 @@ def askforvideo(request):
 
     data['token'] = ClientManager.clientroom[data['bikeid']]  # Give the client room id based on an id of the targeted bike.
     return ClientComment.generateAskForVideo(data)
+```
+
+### Bind To Bike
+Bind the user to bike. This function will validate the token before sending it to [BikeManager.py](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-1.1)-BicycleManager#bind-to-bike).
+```python3
+@staticmethod  # line = 190
+def bindtobike(request,token):
+    data = json.loads(request)
+    if(token in ClientManager.__loginUser):
+        result = BicycleManager.bindToBike(data['status'],data['bikeid'],ClientManager.__loginUser[token])
+        if(type(result) == float):  # If the bike can not be joined. Result will be float, which is the amount of seconds that you need to wait.
+            return ClientComment.generateAskForControl(float(result))
+```
+
+### Give Direction
+Send user inputs to the selected bike.
+```python3
+@staticmethod  # line = 183
+def givedirection(request,token):
+    data = json.loads(request)
+    if (token in ClientManager.__loginUser):  # If the given token is valid, send the input to BicycleManager.
+        BicycleManager.sendDirection(data["direction"],data["bikeid"],ClientManager.__loginUser[token])
 ```
