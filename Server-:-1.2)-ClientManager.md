@@ -29,7 +29,7 @@ This function will transform the Client model in models.py into a dictionary of 
 
 ### Validate Token
 This function will check if the token is valid or not. If this token has been created for 5 minute, it will be invalid. 
-```
+```python3
 @staticmethod  #line 102
 def validateToken(token):
     diff = datetime.datetime.now() - ClientManager.__tokenTimer[token]
@@ -39,8 +39,43 @@ def validateToken(token):
 
 ### Refresh Token
 This function will refresh a token. It will always be called when a user does some action. For example, request for a video stream or ask for control of a bike.
-```
+```python3
 @staticmethod. #line 108
 def refreshToken(token):
     ClientManager.__tokenTimer[token] = datetime.datetime.now()
+```
+
+### Login
+This function will validate the username and password sent by a user.
+```
+@staticmethod
+def login(request):
+    data = json.loads(request)
+
+    if ("username" in data):
+        userlist = Client.objects.filter(username=data["username"], password=data["password"])
+    elif ("email" in data):
+        userlist = Client.objects.filter(email=data["email"], password=data["password"])
+    else:
+        return ClientComment.generateLoginComment("Login Unsuccessful.")
+
+
+    if (len(userlist) != 0):
+        loginUser = userlist[0]
+    else:
+        return ClientComment.generateLoginComment("Login Unsuccessful.")
+
+    if (loginUser.id in ClientManager.__loginUser):
+
+        authToken = ClientManager.__loginUser[loginUser.id]
+    else:
+        authToken = str(uuid.uuid4()).replace("-", "")
+        ClientManager.__loginUser[authToken] = loginUser.id
+
+    token = ClientComment.generateLoginComment(authToken)
+    ClientManager.refreshToken(authToken)
+    userlist[0].password = ""
+    token['info'] = ClientManager.clienttoString(userlist[0])
+
+    return token
 ```
