@@ -13,6 +13,7 @@ static handleaskforcontrol = undefined
 
 #### Acticity Code
 These are codes that are used to identify packages and send them to the [Handle Action]() that will handle them.
+These codes should be the same as the one in [ClientComment.py](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-3-ClientManager#clientcommentpy).
 ```js
 static activitycode = {
     default :   0,
@@ -22,5 +23,21 @@ static activitycode = {
     givedirection:4,
     askforcontrol:5,
     visitorlogin:6,
+}
+```
+
+You can observe a function called initialize, which will initialize the socket connection and listen to incoming messages.
+
+
+### Other Code
+You can also observe a function like this that will do the services such as login, check bike, and others.
+```js
+static login(email,password)
+{
+    const info = {email : email, password : password}
+    const data = JSON.stringify(info)
+    const pack = SocketManager.packMassage(SocketManager.activitycode.login,data)  // Bundle the activity code with data and send them.
+
+    SocketManager.client.send(pack)  // Send package to Django Server.
 }
 ```
