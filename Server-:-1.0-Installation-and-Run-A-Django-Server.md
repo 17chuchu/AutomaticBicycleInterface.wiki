@@ -1,5 +1,7 @@
 These Server instructions will explain basic Django features and how to install libraries required by this server-side application.
 
+The Server part of the project is located in a folder called 'server'.
+
 ## Table of Contents
 - [Installing](#installing)
   * [Install pip](#install-pip)
