@@ -38,7 +38,7 @@ createNewRoom = async (bikeid) => {
 ```
 
 ## Capsule
-Capsole is a class that will create 2 WebRTC rooms and an interface for it.
+Capsule is a class that will create 2 WebRTC rooms and an interface for it.
 
 ### initializing 
 This function will create 2 rooms, one for a bike and one for clients. This function will join a publisher room (bike room) automatically, then receive a video stream from the bike.
