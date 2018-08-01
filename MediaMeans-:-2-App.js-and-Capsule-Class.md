@@ -5,7 +5,7 @@ MediaMeans works like a media server, it receives a video stream from bikes and 
   * [Constructor](#constructor)
   * [Create New Room](#create-new-room)
 - [Capsule](#capsule)
-  * [Initialising](#initialising)
+  * [Initializing](#initializing)
   * [Add Publisher](#add-publisher)
 
 ## App.js
