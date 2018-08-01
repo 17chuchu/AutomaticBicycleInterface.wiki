@@ -1,5 +1,13 @@
 MediaMeans works like a media server, it receives a video stream from bikes and sends them to the clients that want it. These activities will be located in `mediameans/src/App.js`.
 
+## Table of Contents
+- [App.js](#appjs)
+  * [Constructor](#constructor)
+  * [Create New Room](#create-new-room)
+- [Capsule](#capsule)
+  * [Initialising](#initialising)
+  * [Add Publisher](#add-publisher)
+
 ## App.js
 Like in [Interfact app](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Interface-:-2-App.js), `App.js` is the center of the web-application. 
 
@@ -16,6 +24,7 @@ constructor(props) {
 }
 ```
 
+### Create New Room
 Secondly, `createNewRoom` will create a new Capsule component which will act as an interface for the two rooms that need to be created.
 ```jsx
 createNewRoom = async (bikeid) => {
