@@ -3,7 +3,7 @@ MediaMeans works like a media server, it receives a video stream from bikes and 
 ## App.js
 Like in [Interfact app](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Interface-:-2-App.js), `App.js` is the center of the web-application. 
 
-Its main duty is to receive JSON string from Django. This application will not send any JSON string back to [Django server](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-4-MeansManager).
+Its main duty is to receive JSON string from [Django server](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-4-MeansManager). This application will not send any JSON string back to Django server.
 
 ### Constructor
 Firstly, let's talk about constructor. `handlenewroom` will handle when Django wants to open two rooms for a bike and clients.
