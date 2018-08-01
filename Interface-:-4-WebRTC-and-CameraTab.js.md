@@ -24,3 +24,53 @@ To join a room, execute this line. When you publish a video stream to a room, ot
 ```js
 this.webrtc.joinRoom(info.pack.token);
 ```
+
+### Add Video
+When a new video stream is added, you can present it by adding it to a React component. 
+
+Firstly we need to have a `div` component like this.
+```jsx
+<div
+    ref = "remotes" >
+</div>
+```
+
+Then back to the event when we are going to [initialize the video](#initialising). We have a callback function called addVideo, to present the video stream to the user. This is that function.
+
+```js
+addVideo = async (video, peer) => {  // video.srcObject is the video stream that is being sent.
+    console.log('video added', peer);
+    var remotes = ReactDOM.findDOMNode(this.refs.remotes);  // Find the div component.
+    console.log(video);
+    if (remotes) {  
+        var container = document.createElement('div');
+        container.style.transform = 'rotateY(-180deg)'  // I flip the video horizontally.
+        container.className = 'videoContainer';
+        container.id = 'container_' + this.webrtc.getDomId(peer);
+        container.appendChild(video);
+        // suppress contextmenu
+        video.oncontextmenu = function() {
+            return false;
+        };
+        video.width = 800
+        video.muted = true  // You can also mute the video stream.
+        console.log(container);
+        remotes.appendChild(container);  // Add the video to the div container so it can be presented to you.
+    }
+    this.webrtc.mute()
+}
+```
+
+### Remove Video
+This is the callback function from when we want to [initialize the video](#initialising).
+```js
+removeVideo = async(video, peer) => {
+    console.log('video removed ', peer);
+    var remotes = ReactDOM.findDOMNode(this.refs.remotes);
+    var el = document.getElementById(peer ? 'container_' +       this.webrtc.getDomId(peer) : 'localScreenContainer');
+    if (remotes && el) {
+        remotes.removeChild(el);
+    }
+}
+```
+
