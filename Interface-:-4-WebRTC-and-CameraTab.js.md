@@ -1,4 +1,12 @@
-This page will be [WebRTC](https://webrtc.org) and CameraTab.js. 
+This page will be [WebRTC](https://webrtc.org) and CameraTab.js.
+
+## Table of Contents
+- [WebRTC](#webrtc)
+   - [Initialising](#initialising)
+   - [Join Room](#join-room) 
+   - [Leave Room](#leave-room)
+   - [Add Video](#add-video) 
+   - [Remove Video](#remove-video)
 
 ## WebRTC
 WebRTC is a new way to efficiently create data streams by using peer to peer connection. This web-application use [SimeplWebRTC](https://github.com/andyet/SimpleWebRTC) version of WebRTC. 
