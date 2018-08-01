@@ -1,0 +1,1 @@
+BikeTalker is a python application that will handle a web-socket connection with the [Django Server](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-1-Installation-and-Run-A-Django-Server).
