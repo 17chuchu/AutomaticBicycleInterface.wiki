@@ -1,0 +1,1 @@
+This app only receive JSON string from the [Django](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-4-MeansManager). The WebSocket dependency is called [ReconnectingWebSocket](https://github.com/pladaria/reconnecting-websocket).
