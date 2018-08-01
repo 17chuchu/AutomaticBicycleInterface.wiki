@@ -32,25 +32,58 @@ createNewRoom = async (bikeid) => {
 Capsole is a class that will create 2 WebRTC rooms and an interface for it.
 
 ### Initialising 
-This function will create 2 rooms for a bike and multiple clients.
+This function will create 2 rooms, one for a bike and one for clients. This function will join a publisher room (bike room) automatically, then receive a video stream from the bike.
 ```jsx
-initializeRTC = async (subid, pubid) => {
-    this.pubid = pubid
+initializeRTC = async (subid, pubid) => {  
+    this.pubid = pubid   // pubid is a room number of a room that a bike will join.
     this.pubrtc = new SimpleWebRTC({
         url: 'http://141.44.17.141:8888'
     });
     this.pubrtc.on('videoAdded', this.addPublisher);
     this.pubrtc.on('videoRemoved', this.removePublisher);
     console.log("Publisher Launch on room:",pubid);
-    this.pubrtc.joinRoom(this.pubid);
+    this.pubrtc.joinRoom(this.pubid);  // Join the bike room.
 
-    this.subid = subid
+    this.subid = subid   // subid is a room number of a room that clients will join
     this.subrtc = new SimpleWebRTC({
         localVideoEl: ReactDOM.findDOMNode(this.refs.localVideo),
         url: 'http://141.44.17.141:8080',
     });
     this.subrtc.on('readyToCall',this.readyToCall)
     console.log("Subscriber Launch on room:",this.subid)
-    this.setState({})
+    this.setState({})  // To refresh the component.
+}
+```
+
+### Add Publisher
+This publisher will be called when a new video stream from the bike is added. ( There is only one bike per one Capsule. )
+
+`localStreams` in the code below is an array. Normally video stream from your webcam is added here.
+
+```jsx
+addPublisher = async (video, peer) => {
+    console.log("Publisher found")
+    //  console.log(this.refs.remotes);
+    var remotes = ReactDOM.findDOMNode(this.refs.remotes);
+    if (remotes) {
+        var container = document.createElement('div');
+        container.style.transform = 'rotateY(-180deg)'
+        container.className = 'videoContainer';
+        container.id = 'container_' + this.pubrtc.getDomId(peer);
+        container.appendChild(video);
+        video.oncontextmenu = function() { 
+            return false;
+        };
+        video.height = 100
+        video.muted = true
+        console.log(container);
+        remotes.appendChild(container);
+        this.pubelement = attachMediaStream(peer.stream);
+
+        this.subrtc.webrtc.localStreams.push(this.pubelement.srcObject)  // add bike's video stream to localStrem.
+        this.subrtc.joinRoom(this.subid)
+        this.subrtc.mute()
+    }
+    this.pubrtc.mute()
 }
 ```
