@@ -27,6 +27,9 @@ this.webrtc.joinRoom(info.pack.token);
 
 ### Leave Room
 To leave a room, execute this line. When someone leaves the room, you will be notified and that video stream will be removed.
+```js
+this.webrtc.leaveRoom();
+```
 
 ### Add Video
 When a new video stream is added, you can present it by adding it to a React component. 
@@ -76,4 +79,3 @@ removeVideo = async(video, peer) => {
     }
 }
 ```
-
