@@ -1,1 +1,1 @@
-BikeTalker is a python application that will handle a web-socket connection with the [Django Server](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-1-Installation-and-Run-A-Django-Server).
+BikeTalker is a python application that will handle a web-socket connection with the [Django Server](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-1-Installation-and-Run-A-Django-Server). And also control [BikeCamera Application]() as well. In addition to that, BikeTalker also handle the communication with [ROS](http://www.ros.org).
