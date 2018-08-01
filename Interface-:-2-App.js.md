@@ -1,5 +1,9 @@
 This file is the centre of everything. I will highlight the important function here.
 
+## Table of Contents
+- [Port And IP](#port-and-ip-of-the-django-server)
+- [Set Bike Id](#set-bike-id)
+
 ### Port And IP of the Django Server
 Port and IP of the Django Server are located here.
 ```js
