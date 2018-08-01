@@ -1,4 +1,4 @@
-This file will manage socket connection with django server.
+This file will manage socket connection with django server. The WebSocket dependency is called [ReconnectingWebSocket](https://github.com/pladaria/reconnecting-websocket).
 
 ## Table of Contents
 - [Handle Action and Activity Code](#handle-action-and-activity-code)
