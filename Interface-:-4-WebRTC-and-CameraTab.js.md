@@ -21,6 +21,6 @@ componentDidMount() {
 
 ### Join Room
 To join a room, execute this line. When you publish a video stream to a room, other clients in this room will know about it and can choose to receive or deny that video stream.
-```
+```js
 this.webrtc.joinRoom(info.pack.token);
 ```
