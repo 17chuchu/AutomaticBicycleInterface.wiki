@@ -1,4 +1,10 @@
-This file will manage socket connection with Django Server.
+This file will manage socket connection with django server.
+
+## Table of Contents
+- [Handle Action and Activity Code](#handle-action-and-activity-code)
+  - [Handle Action](#handle-action)
+  - [Acticity Code](#acticity-code)
+- [Other Code](#other-code)
 
 ### Handle Action and Activity Code 
 
