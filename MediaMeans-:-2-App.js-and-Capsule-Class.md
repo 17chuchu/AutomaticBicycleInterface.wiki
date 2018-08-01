@@ -1,0 +1,56 @@
+MediaMeans works like a media server, it receives a video stream from bikes and sends them to the clients that want it. These activities will be located in `mediameans/src/App.js`.
+
+## App.js
+Like in [Interfact app](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Interface-:-2-App.js), `App.js` is the center of the web-application. 
+
+Its main duty is to receive JSON string from Django. This application will not send any JSON string back to [Django server](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-4-MeansManager).
+
+### Constructor
+Firstly, let's talk about constructor. `handlenewroom` will handle when Django wants to open two rooms for a bike and clients.
+
+```jsx
+constructor(props) {
+    super(props)
+    SocketManager.handlenewroom = this.createNewRoom
+    SocketManager.initialize('localhost','7100')  // ip and port is here.
+}
+```
+
+Secondly, `createNewRoom` will create a new Capsule component which will act as an interface for the two rooms that need to be created.
+```jsx
+createNewRoom = async (bikeid) => {
+    var capsule = React.createRef()
+    ReactDOM.render(
+        <Capsule id = {bikeid} ref={capsule}/>,
+        document.getElementById('contain')
+    );
+    capsule.current.initializeRTC(SocketManager.subscriber[bikeid],SocketManager.publisher[bikeid])
+}
+```
+
+## Capsule
+Capsole is a class that will create 2 WebRTC rooms and an interface for it.
+
+### Initialising 
+This function will create 2 rooms for a bike and multiple clients.
+```jsx
+initializeRTC = async (subid, pubid) => {
+    this.pubid = pubid
+    this.pubrtc = new SimpleWebRTC({
+        url: 'http://141.44.17.141:8888'
+    });
+    this.pubrtc.on('videoAdded', this.addPublisher);
+    this.pubrtc.on('videoRemoved', this.removePublisher);
+    console.log("Publisher Launch on room:",pubid);
+    this.pubrtc.joinRoom(this.pubid);
+
+    this.subid = subid
+    this.subrtc = new SimpleWebRTC({
+        localVideoEl: ReactDOM.findDOMNode(this.refs.localVideo),
+        url: 'http://141.44.17.141:8080',
+    });
+    this.subrtc.on('readyToCall',this.readyToCall)
+    console.log("Subscriber Launch on room:",this.subid)
+    this.setState({})
+}
+```
