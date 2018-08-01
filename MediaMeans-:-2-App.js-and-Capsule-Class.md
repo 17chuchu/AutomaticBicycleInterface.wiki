@@ -80,7 +80,7 @@ addPublisher = async (video, peer) => {
         remotes.appendChild(container);
         this.pubelement = attachMediaStream(peer.stream);
 
-        this.subrtc.webrtc.localStreams.push(this.pubelement.srcObject)  // add bike's video stream to localStrem.
+        this.subrtc.webrtc.localStreams.push(this.pubelement.srcObject)  // Add bike's video stream to localStrem.
         this.subrtc.joinRoom(this.subid)  // After a video stream from the bike is added, send it to other user that request for it.
         this.subrtc.mute()
     }
