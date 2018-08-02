@@ -38,7 +38,7 @@ To run this class, execute this function. This function will run forever and you
 ```python
 def runSocketServer():
     ClientSocket.initialize()
-    while(True):   // If some error happens, this function will run again. (Errors most likely happen when this class cannot connect to ) 
+    while(True):   // If some error happens, this function will run again. (Errors most likely happen when this class cannot connect to the Django Server.) 
         if(not ClientSocket.isWSConnect):
             ClientSocket.ws.run_forever()
         time.sleep(1)
