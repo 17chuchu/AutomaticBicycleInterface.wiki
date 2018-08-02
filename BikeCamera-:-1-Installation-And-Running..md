@@ -1,1 +1,1 @@
-To install and run this application please follow the same instruction as [Interface Installation And Running](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Interface-:-1-Installation-and-Running-a-React-app)
+To install and run this application please follow the same instruction as [Interface Installation And Running](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Interface-:-1-Installation-and-Running-a-React-app).
