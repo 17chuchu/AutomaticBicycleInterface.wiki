@@ -54,4 +54,14 @@ port = "7010"  // line 83
 ```
 
 ### ContinueSending
-This function is very important as it will keep sending the room id to the camera every 1 seconds ( So the camera can continue ).
+This function is very important as it will keep sending the room id to the camera every 1 seconds ( So the camera can continue ). I have it dose this so in case you want to re
+
+```python
+@staticmethod  # line 102
+def continueSending():
+    print("Start feeding roomid to camera.")
+    while(True):
+        if(CameraManager.currentcamera != None):
+            CameraManager.currentcamera.sendMessage(CameraManager.roomid)
+        time.sleep(1)
+```
