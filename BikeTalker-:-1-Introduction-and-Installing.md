@@ -19,3 +19,5 @@ python talker.py
 ```
 
 This will run your project. If you have python3 and python2 installed on the same machine, replace `python` with `python3`.
+
+If you see so many error message popping up don't worry about it, those error happen because BikeTalker try to connect to the Django server and the bike's camera.
