@@ -54,7 +54,7 @@ port = "7010"  // line 83
 ```
 
 ### ContinueSending
-This function is very important as it will keep sending the room id to the camera every 1 seconds ( So the camera can continue ). I have it dose this so in case you want to re
+This function is very important as it will keep sending the room id to the camera every 1 seconds ( So the camera can continue ). I have it dose this so in case you want to relaunch the camera, then you don't have to relaunch this python code alone with it.
 
 ```python
 @staticmethod  # line 102
@@ -62,6 +62,30 @@ def continueSending():
     print("Start feeding roomid to camera.")
     while(True):
         if(CameraManager.currentcamera != None):
-            CameraManager.currentcamera.sendMessage(CameraManager.roomid)
+            CameraManager.currentcamera.sendMessage(CameraManager.roomid)  // Keep sending the room id.
         time.sleep(1)
 ```
+
+### Comment
+The Comment class is nearly identical to [BikeComment.py](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-2-BicycleManager#bikecommentpy) of the Django Server. In addition to that Django class, this class also has a method to convert this class to JSON string and convert a JSON string to this object.
+
+```python
+@staticmethod
+def strToComment(request):
+    data = json.loads(request)
+
+    command = (data['command'] if ('command' in data) else 'undefined')
+    topic = (data['topic'] if ('topic' in data) else 'undefined')
+    comment = (data['comment'] if ('comment' in data) else 'undefined')
+    
+    return Comment(id,topic,comment)
+
+@staticmethod
+def commentToJsonStr(comment):
+    data = dict()
+    data['command'] = (comment.command if (type(comment.command) == str) else 'undefined')
+    data['topic'] = comment.topic
+    data['comment'] = comment.comment
+    return json.dumps(data)
+```
+
