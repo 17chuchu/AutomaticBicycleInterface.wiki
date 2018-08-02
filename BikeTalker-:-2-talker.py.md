@@ -1,5 +1,16 @@
 This is python file will handle the communication between Django and ROS and the bike's camera.
 
+## Table of Contents
+- [ClientSocket](#clientsocket)
+  - [Bike ID](#bike-id)
+  - [Port and IP](#port-and-ip)
+  - [Additional Information](#additional-information)
+  - [Run Socket Forever](#run-socket-forever)
+- [CameraManager](#cameramanager)
+  - [Port](#port)
+  - [ContinueSending](#continuesending)
+  - [Comment](#comment)
+
 ## ClientSocket
 The most important class would be `ClientSocket`. It connects the bike to the Django server.
 
@@ -88,4 +99,3 @@ def commentToJsonStr(comment):
     data['comment'] = comment.comment
     return json.dumps(data)
 ```
-
