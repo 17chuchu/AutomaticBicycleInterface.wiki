@@ -12,7 +12,7 @@ bikeid = 'BK-1234'
 ### Port and IP
 These are a port and an IP of the Django server.
 ```python
-port = "7010"
+port = "7010"  // line 145
 ip = "localhost"
 ```
 
@@ -43,3 +43,15 @@ def runSocketServer():
             ClientSocket.ws.run_forever()
         time.sleep(1)
 ```
+
+## CameraManager
+This is a WebSocket class, designed to communicate with the bike's camera.
+
+### Port
+You can customize the port which this application will run on here.
+```
+port = "7010"  // line 83
+```
+
+### ContinueSending
+This function is very important as it will keep sending the room id to the camera every 1 seconds ( So the camera can continue ).
