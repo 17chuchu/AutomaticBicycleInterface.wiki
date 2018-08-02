@@ -20,7 +20,7 @@ Components that are used to create this project.
 * [WebSocket](https://github.com/dpallot/simple-websocket-server)
 * [ROS](http://www.ros.org)
 
-# Diagram
+# Diagrams
 ## Socket Connection
 This is a diagram explain socket communication between each component.
 
