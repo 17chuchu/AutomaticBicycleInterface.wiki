@@ -1,0 +1,1 @@
+This is python file will handle the communication between Django and ROS and the bike's camera.
