@@ -35,10 +35,10 @@ If you want to modify or create a socket connection with `websocket` class, don'
 
 ### Run Socket Forever
 To run this class, execute this function. This function will run forever and you don't have to touch this file again.
-```
+```python
 def runSocketServer():
     ClientSocket.initialize()
-    while(True):   // If some error happens, this function will run again. 
+    while(True):   // If some error happens, this function will run again. (Errors most likely happen when this class cannot connect to ) 
         if(not ClientSocket.isWSConnect):
             ClientSocket.ws.run_forever()
         time.sleep(1)
