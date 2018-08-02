@@ -9,7 +9,7 @@ This file will manage socket connection with django server. The WebSocket depend
 ### Handle Action and Activity Code 
 
 #### Handle Action
-These are actions that will handle incoming package.
+These are actions that will handle incoming package. In this application, the whole dictionary (dictionary created from a JSON string) will be sent to each function.
 ```js
 static handlelogin = undefined
 static handlecheckbike = undefined
