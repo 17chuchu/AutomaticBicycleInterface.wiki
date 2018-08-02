@@ -2,11 +2,12 @@ BikeTalker is a python application that will handle a web-socket connection with
 
 
 ## Installing
-You need to install Python and [ROS](http://www.ros.org) first. Then execute these commands to install the additional dependencies.
+You need to install Python and [ROS](http://www.ros.org) first. Then execute these commands to install the additional dependencies. (Remember if you have python2 and python3 installed, use pip3 instead.)
 
 ```
 sudo pip install websocket
 sudo pip install git+https://github.com/dpallot/simple-websocket-server.git
 ```
 
-And to install ROS, I advise you to install ROS Kinetic as it is most compatible with the bike that is controlled.
+And to install ROS, I advise you to install **ROS Kinetic** as it is most compatible with the bike that is controlled.
+
