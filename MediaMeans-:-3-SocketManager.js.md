@@ -8,5 +8,9 @@ static subscriber = {}
 static publisher = {}
 ```
 
-
+## Handle New Room
+`handlenewroom` is a function that will create a room using the id of the bike.
+```jsx
+static handlenewroom = undefined
+```
 
