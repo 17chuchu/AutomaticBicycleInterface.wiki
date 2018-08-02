@@ -60,7 +60,7 @@ This is a WebSocket class, designed to communicate with the bike's camera.
 
 ### Port
 You can customize the port which this application will run on here.
-```
+```python
 port = "7010"  // line 83
 ```
 
