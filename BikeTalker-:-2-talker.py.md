@@ -31,3 +31,15 @@ def initialize():
 ```
 
 If you want to modify or create a socket connection with `websocket` class, don't forget to add `on_message`,`on_close`,`on_open`,`on_error` to your constructor parameters.
+
+
+### Run Socket Forever
+To run this class, execute this function. This function will run forever and you don't have to touch this file again.
+```
+def runSocketServer():
+    ClientSocket.initialize()
+    while(True):   // If some error happens, this function will run again. 
+        if(not ClientSocket.isWSConnect):
+            ClientSocket.ws.run_forever()
+        time.sleep(1)
+```
