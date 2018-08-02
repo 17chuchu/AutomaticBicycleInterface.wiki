@@ -1,5 +1,8 @@
 BikeTalker is a python application that will handle a web-socket connection with the [Django Server](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Server-:-1-Installation-and-Run-A-Django-Server). And also control [BikeCamera Application]() as well. In addition to that, BikeTalker also handles the communication with [ROS](http://www.ros.org).
 
+## Table of Contents
+- [Installing](#installing)
+- [Running The Project](#running-the-project)
 
 ## Installing
 You need to install Python and [ROS](http://www.ros.org) first. Then execute these commands to install the additional dependencies. (Remember if you have python2 and python3 installed, use pip3 instead.)
