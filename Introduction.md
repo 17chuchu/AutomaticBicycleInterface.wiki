@@ -22,5 +22,9 @@ Components that are used to create this project.
 
 # Diagram
 This is a diagram explain socket communication between each component.
+
 ![](https://drive.google.com/uc?export=download&id=1LVzBv1WcUYoxQAKDGLxeeaJmfWTlEPNK)
 
+This is a diagram explaining WebRTC connection between each component. 
+
+![](https://drive.google.com/uc?export=download&id=161i8srAzWzTPlGU5SEFqYWV34LmGcUDa)
