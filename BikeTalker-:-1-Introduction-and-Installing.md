@@ -11,3 +11,11 @@ sudo pip install git+https://github.com/dpallot/simple-websocket-server.git
 
 And to install ROS, I advise you to install **ROS Kinetic** as it is most compatible with the bike that is controlled.
 
+## Running The Project
+To run this project locate a python file called [talker.py](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/BikeTalker-:-2-talker.py). It is located in `BikeTalker/talker.py`. After you have located the file, execute this command.
+
+```
+python talker.py
+```
+
+This will run your project. If you have python3 and python2 installed on the same machine, replace `python` with `python3`.
