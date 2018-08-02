@@ -15,3 +15,19 @@ These are a port and an IP of the Django server.
 port = "7010"
 ip = "localhost"
 ```
+
+### Additional Information
+The ClientSocket works like a normal Socket connection class. To clarify, look at this function.
+
+```python
+@staticmethod
+def initialize():
+    websocket.enableTrace(True);
+    ClientSocket.ws = websocket.WebSocketApp('ws://' + ClientSocket.ip + ':' + ClientSocket.port + '/',
+                                            on_message=ClientSocket.on_message,
+                                            on_close=ClientSocket.on_close,
+                                            on_open=ClientSocket.on_open,
+                                            on_error=ClientSocket.on_error)
+```
+
+If you want to modify or create a socket connection with `websocket` class, don't forget to add `on_message`,`on_close`,`on_open`,`on_error` to your constructor parameters.
