@@ -21,10 +21,12 @@ Components that are used to create this project.
 * [ROS](http://www.ros.org)
 
 # Diagram
+## Socket Connection
 This is a diagram explain socket communication between each component.
 
 ![](https://drive.google.com/uc?export=download&id=1LVzBv1WcUYoxQAKDGLxeeaJmfWTlEPNK)
 
+## WebRTC Connection
 This is a diagram explaining WebRTC connection between each component. 
 
 ![](https://drive.google.com/uc?export=download&id=161i8srAzWzTPlGU5SEFqYWV34LmGcUDa)
