@@ -10,6 +10,9 @@ This instruction will explain how to install node, npm, and other necessary depe
 
 The interface part of the project is located in a folder called 'interface'.
 
+## Class Diagram
+![](https://drive.google.com/uc?export=download&id=1juVBPQE7xiWNjjwoUSz-29RKNrcUUVKq)
+
 ## Installing
 I advise you to use [WebStorm](https://www.jetbrains.com/webstorm/) or [Visual Studio Code](https://code.visualstudio.com) as your IDE. 
 
