@@ -29,3 +29,10 @@ This is a diagram explain socket communication between each component.
 This is a diagram explaining WebRTC connection between each component. 
 
 ![](https://drive.google.com/uc?export=download&id=161i8srAzWzTPlGU5SEFqYWV34LmGcUDa)
+
+
+# Sequence Diagrams
+![](https://drive.google.com/uc?export=download&id=1Kg9j-zAfULpd0LmxfeSRjJwhPiw4E9IR)
+![](https://drive.google.com/uc?export=download&id=1RCgn4oM3HCY01KYkBXitfUcO688e5NBh)
+![](https://drive.google.com/uc?export=download&id=1YkXyTr4jv1RTCJM42nQ1JrGT452bf4ab)
+![](https://drive.google.com/uc?export=download&id=1EauEQCQzbJhaqqk5aO-S4MCAIfNZKpCU)
