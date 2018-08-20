@@ -3,6 +3,7 @@ These Server instructions will explain basic Django features and how to install 
 The Server part of the project is located in a folder called 'server'.
 
 ## Table of Contents
+- [Class Diagram](#clas-diagram)
 - [Installing](#installing)
   * [Install pip](#install-pip)
   * [Install all necessary dependencies.](#install-all-necessary-dependencies)
@@ -12,6 +13,8 @@ The Server part of the project is located in a folder called 'server'.
 - [Others](#others)
   * [Migrate Django database](#migrate-django-database)
 
+## Class Diagram
+![](https://drive.google.com/uc?export=download&id=1aQ7vhA2wb1SIRZW15rI6m_pFA-Y3OGhI)
 
 ## Installing  
 I advise you to use [PyCharm](https://www.jetbrains.com/pycharm/) Professional edition because it can easily install most of the dependencies for this application. Alternatively, you can also use pip to install all the dependency. I will explain all the method that is used to install dependencies.
