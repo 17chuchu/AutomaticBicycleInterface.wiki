@@ -1,1 +1,1 @@
-The description for installing and running the app is the same as [Interface's installation and running page](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Interface-:-1-Installation-and-Running-a-React-app).
+The description for installing and running the app is the same as [Interface's installation and running page](https://github.com/17chuchu/AutomaticBicycleInterface/wiki/Interface-:-1-Class-Diagram,-Installation,-and-Running-a-React-app).
